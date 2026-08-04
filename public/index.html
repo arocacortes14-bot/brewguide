@@ -44,20 +44,20 @@
     }
 
     .gif-container {
-      width: 110px;
-      height: 110px;
+      width: 120px;
+      height: 120px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
       border: 2px solid #7c3aed;
     }
 
     .gif-container svg {
-      width: 100px;
-      height: 100px;
-      filter: drop-shadow(0 0 20px rgba(212, 17, 89, 0.7));
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 0 20px rgba(212, 17, 89, 0.8)) drop-shadow(0 0 8px rgba(124, 58, 237, 0.6));
     }
 
     h1 {
@@ -382,87 +382,89 @@
     <div class="container">
       <div class="header-top">
         <div class="gif-container">
-          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'>
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 150'>
             <defs>
               <style>
-                @keyframes crackOpen {
-                  0%, 100% { d: path('M 60 25 Q 58 50 60 70 Q 62 50 60 25'); }
-                  50% { d: path('M 58 25 Q 55 50 58 70 Q 65 50 62 25'); }
+                @keyframes crackPulse {
+                  0%, 100% { opacity: 0.3; stroke-width: 2; }
+                  50% { opacity: 1; stroke-width: 4; }
                 }
-                @keyframes crackGlow {
-                  0%, 100% { opacity: 0; stroke-width: 1; }
-                  40%, 60% { opacity: 1; stroke-width: 3; }
-                  100% { opacity: 0; stroke-width: 1; }
+                @keyframes beanShake {
+                  0%, 100% { transform: rotate(0deg) scale(1); }
+                  25% { transform: rotate(-2deg) scale(1.02); }
+                  75% { transform: rotate(2deg) scale(1.02); }
                 }
-                @keyframes beanPulse {
-                  0%, 100% { filter: drop-shadow(0 0 15px rgba(212, 17, 89, 0.4)); }
-                  50% { filter: drop-shadow(0 0 25px rgba(212, 17, 89, 0.8)); }
-                }
-                .bean-group { animation: beanPulse 2s ease-in-out infinite; }
-                .crack-line { animation: crackGlow 2s ease-in-out infinite; }
-                .crack-split { animation: crackGlow 2s ease-in-out infinite; animation-delay: 0.5s; }
+                .graffiti-bean { animation: beanShake 2.5s ease-in-out infinite; transform-origin: center; }
+                .crack-glow { animation: crackPulse 1.8s ease-in-out infinite; }
               </style>
-              <radialGradient id='beanShine' cx='35%' cy='35%'>
-                <stop offset='0%' style='stop-color:#ffffff;stop-opacity:0.8' />
-                <stop offset='50%' style='stop-color:#f5deb3;stop-opacity:0.4' />
-                <stop offset='100%' style='stop-color:#6B4423;stop-opacity:0' />
-              </radialGradient>
-              <linearGradient id='beanGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
-                <stop offset='0%' style='stop-color:#8B6F47;stop-opacity:1' />
-                <stop offset='50%' style='stop-color:#5C4033;stop-opacity:1' />
-                <stop offset='100%' style='stop-color:#3E2723;stop-opacity:1' />
-              </linearGradient>
             </defs>
 
-            <!-- Grupo principal del grano -->
-            <g class='bean-group'>
-              <!-- Sombra principal (fondo oscuro) -->
-              <ellipse cx='60' cy='75' rx='32' ry='45' fill='#2C1810' opacity='0.6'/>
-              
-              <!-- Forma principal del grano (gradiente) -->
-              <path d='M 60 25 
-                       C 88 25, 95 45, 95 75 
-                       C 95 105, 88 125, 60 125 
-                       C 32 125, 25 105, 25 75 
-                       C 25 45, 32 25, 60 25 Z' 
-                    fill='url(#beanGrad)' stroke='#4A3728' stroke-width='1'/>
-              
-              <!-- Highlight/brillo blanco superior -->
-              <ellipse cx='45' cy='45' rx='18' ry='22' fill='url(#beanShine)'/>
-              
-              <!-- Detalle de luz adicional -->
-              <ellipse cx='48' cy='50' rx='10' ry='14' fill='#ffffff' opacity='0.4'/>
-              
-              <!-- Sombra en los bordes (derecha oscura) -->
-              <ellipse cx='75' cy='75' rx='15' ry='45' fill='#1a0f0a' opacity='0.4'/>
-              
-              <!-- Textura punteada (porosidad) -->
-              <circle cx='55' cy='90' r='2' fill='#4A3728' opacity='0.5'/>
-              <circle cx='70' cy='85' r='1.5' fill='#4A3728' opacity='0.4'/>
-              <circle cx='50' cy='110' r='1.5' fill='#4A3728' opacity='0.5'/>
-              <circle cx='68' cy='105' r='2' fill='#4A3728' opacity='0.4'/>
-              <circle cx='40' cy='75' r='1.5' fill='#4A3728' opacity='0.3'/>
+            <!-- Grupo principal con efecto de movimiento -->
+            <g class='graffiti-bean' transform='translate(65, 75)'>
+              <!-- Sombra de graffiti (negra detrás) -->
+              <path d='M -22 -35 
+                       C -35 -35, -45 -20, -45 0 
+                       C -45 30, -35 45, 0 50 
+                       C 35 45, 45 30, 45 0 
+                       C 45 -20, 35 -35, 22 -35 Z' 
+                    fill='#000000' opacity='0.5' stroke='none'/>
+
+              <!-- Forma principal - Rojo intenso (estilo graffiti) -->
+              <path d='M -20 -35 
+                       C -32 -35, -42 -20, -42 0 
+                       C -42 28, -32 42, 0 48 
+                       C 32 42, 42 28, 42 0 
+                       C 42 -20, 32 -35, 20 -35 Z' 
+                    fill='#d41159' stroke='#ffffff' stroke-width='2.5'/>
+
+              <!-- Outline blanco adicional (efecto de pintura) -->
+              <path d='M -20 -35 
+                       C -32 -35, -42 -20, -42 0 
+                       C -42 28, -32 42, 0 48 
+                       C 32 42, 42 28, 42 0 
+                       C 42 -20, 32 -35, 20 -35 Z' 
+                    fill='none' stroke='#ffffff' stroke-width='1.5' opacity='0.7' stroke-linecap='round' stroke-linejoin='round'/>
+
+              <!-- Highlight blanco graffiti (tipo spray) -->
+              <ellipse cx='-12' cy='-18' rx='16' ry='20' fill='#ffffff' opacity='0.6'/>
+              <ellipse cx='-10' cy='-12' rx='8' ry='12' fill='#ffffff' opacity='0.4'/>
+
+              <!-- Detalles de graffiti (líneas de estilo) -->
+              <path d='M -15 -8 Q -8 -5 0 -8' stroke='#ffffff' stroke-width='1.5' fill='none' opacity='0.8' stroke-linecap='round'/>
+              <path d='M 10 -10 Q 18 -8 22 0' stroke='#ffffff' stroke-width='1.5' fill='none' opacity='0.8' stroke-linecap='round'/>
+
+              <!-- Sombra interior derecha (profundidad) -->
+              <ellipse cx='20' cy='10' rx='18' ry='28' fill='#8b0000' opacity='0.4'/>
             </g>
 
-            <!-- Grieta central (la más prominente) -->
-            <path d='M 60 25 Q 58 50 60 70 Q 62 50 60 25' 
-                  stroke='#ffffff' stroke-width='2' fill='none' 
-                  stroke-linecap='round' class='crack-line' opacity='0.9'/>
-            
-            <!-- Grietas secundarias (izquierda) -->
-            <path d='M 45 45 Q 50 65 58 80' 
-                  stroke='#ffffff' stroke-width='1.5' fill='none' 
-                  stroke-linecap='round' class='crack-split' opacity='0.7'/>
-            
-            <!-- Grietas secundarias (derecha) -->
-            <path d='M 75 45 Q 70 65 62 80' 
-                  stroke='#ffffff' stroke-width='1.5' fill='none' 
-                  stroke-linecap='round' class='crack-split' opacity='0.7'/>
+            <!-- Grieta central (prominente) -->
+            <path d='M 65 40 Q 62 65 65 95 Q 68 65 65 40' 
+                  stroke='#ffffff' stroke-width='3.5' fill='none' 
+                  stroke-linecap='round' opacity='0.95' class='crack-glow'/>
 
-            <!-- Grieta inferior sutil -->
-            <path d='M 58 85 Q 60 105 62 120' 
-                  stroke='#f5deb3' stroke-width='1' fill='none' 
-                  stroke-linecap='round' class='crack-split' opacity='0.5'/>
+            <!-- Grietas secundarias izquierda -->
+            <path d='M 48 55 Q 52 75 62 90' 
+                  stroke='#ffffff' stroke-width='2.5' fill='none' 
+                  stroke-linecap='round' opacity='0.8' class='crack-glow' style='animation-delay: 0.3s'/>
+
+            <!-- Grietas secundarias derecha -->
+            <path d='M 82 55 Q 78 75 68 90' 
+                  stroke='#ffffff' stroke-width='2.5' fill='none' 
+                  stroke-linecap='round' opacity='0.8' class='crack-glow' style='animation-delay: 0.3s'/>
+
+            <!-- Detalles de grietas (efecto de pintura) -->
+            <path d='M 60 50 L 65 85' 
+                  stroke='#7c3aed' stroke-width='1.5' fill='none' 
+                  opacity='0.6' stroke-linecap='round' class='crack-glow' style='animation-delay: 0.6s'/>
+            <path d='M 70 50 L 65 85' 
+                  stroke='#7c3aed' stroke-width='1.5' fill='none' 
+                  opacity='0.6' stroke-linecap='round' class='crack-glow' style='animation-delay: 0.6s'/>
+
+            <!-- Acentos de graffiti alrededor -->
+            <circle cx='35' cy='50' r='3' fill='#ffffff' opacity='0.6'/>
+            <circle cx='95' cy='50' r='3' fill='#ffffff' opacity='0.6'/>
+            <circle cx='50' cy='110' r='2.5' fill='#7c3aed' opacity='0.7'/>
+            <circle cx='80' cy='110' r='2.5' fill='#7c3aed' opacity='0.7'/>
           </svg>
         </div>
         <div>
