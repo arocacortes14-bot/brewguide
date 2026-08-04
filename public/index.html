@@ -132,7 +132,7 @@
 
     .form-grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 15px;
     }
 
@@ -142,6 +142,21 @@
 
     @media (max-width: 600px) {
       .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* CALCULATOR INFO */
+    .calc-info {
+      background: rgba(124, 58, 237, 0.1);
+      border-left: 3px solid #7c3aed;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: #a0a0a0;
+    }
+
+    .calc-info strong {
+      color: #7c3aed;
     }
 
     /* BUTTONS */
@@ -369,7 +384,11 @@
         </select>
       </div>
 
-      <h3 style="color: #7c3aed; margin-top: 30px; margin-bottom: 20px; font-size: 1.2em; text-transform: uppercase; border-bottom: 1px solid #7c3aed; padding-bottom: 10px;">Parámetros de Preparación</h3>
+      <h3 style="color: #7c3aed; margin-top: 30px; margin-bottom: 20px; font-size: 1.2em; text-transform: uppercase; border-bottom: 1px solid #7c3aed; padding-bottom: 10px;">Calculadora de Parámetros</h3>
+      
+      <div class="calc-info">
+        <strong>💡 Cómo funciona:</strong> Cambia cualquier valor y los otros se ajustarán automáticamente según el ratio. Puedes editar cualquier campo en cualquier momento.
+      </div>
 
       <div class="form-grid-2">
         <div class="form-group">
@@ -377,7 +396,7 @@
             <label>Cantidad de Café</label>
             <span class="unit">g</span>
           </div>
-          <input type="number" id="coffeGrams" placeholder="20" min="1" value="20">
+          <input type="number" id="coffeGrams" placeholder="20" min="1" step="0.5" value="20" onchange="updateFromCoffee()" oninput="updateFromCoffee()">
         </div>
 
         <div class="form-group">
@@ -385,7 +404,7 @@
             <label>Cantidad de Agua</label>
             <span class="unit">ml</span>
           </div>
-          <input type="number" id="waterMl" placeholder="300" min="1" value="300">
+          <input type="number" id="waterMl" placeholder="300" min="1" step="5" value="300" onchange="updateFromWater()" oninput="updateFromWater()">
         </div>
 
         <div class="form-group">
@@ -393,16 +412,16 @@
             <label>Ratio</label>
             <span class="unit">1:x</span>
           </div>
-          <input type="number" id="ratio" placeholder="15" step="0.1" min="0.1" value="15">
+          <input type="number" id="ratio" placeholder="15" step="0.5" min="0.1" value="15" onchange="updateFromRatio()" oninput="updateFromRatio()">
         </div>
+      </div>
 
-        <div class="form-group">
-          <div class="label-info">
-            <label>Temperatura del Agua</label>
-            <span class="unit">°C</span>
-          </div>
-          <input type="number" id="waterTemp" placeholder="95" min="50" max="100" value="95">
+      <div class="form-group">
+        <div class="label-info">
+          <label>Temperatura del Agua</label>
+          <span class="unit">°C</span>
         </div>
+        <input type="number" id="waterTemp" placeholder="95" min="50" max="100" value="95">
       </div>
 
       <div class="form-group">
@@ -444,6 +463,28 @@
   </footer>
 
   <script>
+    // Calculadora automática
+    function updateFromCoffee() {
+      const coffee = parseFloat(document.getElementById('coffeGrams').value) || 0;
+      const ratio = parseFloat(document.getElementById('ratio').value) || 1;
+      const water = (coffee * ratio).toFixed(1);
+      document.getElementById('waterMl').value = water;
+    }
+
+    function updateFromWater() {
+      const water = parseFloat(document.getElementById('waterMl').value) || 0;
+      const coffee = parseFloat(document.getElementById('coffeGrams').value) || 1;
+      const ratio = (water / coffee).toFixed(1);
+      document.getElementById('ratio').value = ratio;
+    }
+
+    function updateFromRatio() {
+      const coffee = parseFloat(document.getElementById('coffeGrams').value) || 0;
+      const ratio = parseFloat(document.getElementById('ratio').value) || 1;
+      const water = (coffee * ratio).toFixed(1);
+      document.getElementById('waterMl').value = water;
+    }
+
     // Cargar recetas desde localStorage
     function loadRecipes() {
       const recipes = JSON.parse(localStorage.getItem('brewguide_recipes')) || [];
