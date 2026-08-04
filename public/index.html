@@ -44,17 +44,20 @@
     }
 
     .gif-container {
-      width: 80px;
-      height: 80px;
+      width: 100px;
+      height: 100px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      border: 2px solid #7c3aed;
     }
 
-    .gif-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .gif-container svg {
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 0 15px rgba(212, 17, 89, 0.6));
     }
 
     h1 {
@@ -379,7 +382,34 @@
     <div class="container">
       <div class="header-top">
         <div class="gif-container">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3E@keyframes crack %7B 0%25%7Btransform:scale(1);%7D 50%25%7Btransform:scale(1.05);%7D 100%25%7Btransform:scale(1);%7D %7D .bean%7Banimation:crack 1s infinite;transform-origin:center;%7D .crack1%7Banimation:crackLine 1s infinite;%7D .crack2%7Banimation:crackLine 1s infinite;animation-delay:0.2s;%7D @keyframes crackLine%7B0%25%7Bopacity:0;%7D 40%25%7Bopacity:1;%7D 100%25%7Bopacity:0;%7D%7D%3C/style%3E%3Ccircle cx='50' cy='50' r='45' fill='%23d41159' class='bean'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%238b0000' class='bean'/%3E%3Cpath d='M 35 50 Q 50 35 65 50' stroke='%237c3aed' stroke-width='2' fill='none' opacity='0.5' class='crack1'/%3E%3Cpath d='M 30 45 Q 50 55 70 48' stroke='%237c3aed' stroke-width='2' fill='none' opacity='0.5' class='crack2'/%3E%3C/svg%3E" alt="Coffee Bean Crack" style="filter: drop-shadow(0 0 10px rgba(212, 17, 89, 0.5));">
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+            <defs>
+              <style>
+                @keyframes crack { 
+                  0% { transform: scale(1); }
+                  50% { transform: scale(1.08); }
+                  100% { transform: scale(1); }
+                }
+                @keyframes crackLine {
+                  0% { opacity: 0; stroke-width: 1; }
+                  40% { opacity: 1; stroke-width: 2; }
+                  100% { opacity: 0; stroke-width: 1; }
+                }
+                .bean { animation: crack 1.5s ease-in-out infinite; transform-origin: center; }
+                .crack1 { animation: crackLine 1.5s ease-in-out infinite; }
+                .crack2 { animation: crackLine 1.5s ease-in-out infinite; animation-delay: 0.3s; }
+              </style>
+            </defs>
+            <!-- Fondo del grano -->
+            <ellipse cx='50' cy='50' rx='45' ry='48' fill='#8B6F47' class='bean'/>
+            <ellipse cx='50' cy='50' rx='42' ry='45' fill='#A0826D' class='bean'/>
+            <!-- Highlight blanco -->
+            <ellipse cx='40' cy='35' rx='15' ry='18' fill='#ffffff' opacity='0.6' class='bean'/>
+            <!-- Grietas blancas -->
+            <path d='M 35 50 Q 50 35 65 50' stroke='#ffffff' stroke-width='2' fill='none' opacity='0.8' class='crack1' stroke-linecap='round'/>
+            <path d='M 30 45 Q 50 55 70 48' stroke='#ffffff' stroke-width='2' fill='none' opacity='0.7' class='crack2' stroke-linecap='round'/>
+            <path d='M 45 30 L 50 60' stroke='#ffffff' stroke-width='1.5' fill='none' opacity='0.6' class='crack1' stroke-linecap='round'/>
+          </svg>
         </div>
         <div>
           <h1><i class="fas fa-coffee"></i> BrewGuide</h1>
