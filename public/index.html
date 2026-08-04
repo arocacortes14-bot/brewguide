@@ -3,223 +3,571 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BrewGuide - Specialty Coffee Brewing</title>
+  <title>BrewGuide - Guía de Café Specialty</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #2c1810 0%, #1a0f0a 100%);
-      color: #f5f5f5;
+      font-family: 'Inter', 'Courier New', monospace;
+      background: #0a0a0a;
+      color: #f0f0f0;
       min-height: 100vh;
-      padding: 20px;
+      padding: 0;
     }
-    .container { max-width: 1200px; margin: 0 auto; }
+
+    .container { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      padding: 0 20px;
+    }
+
+    /* HEADER */
     header {
+      background: #1a1a1a;
+      border-bottom: 2px solid #d41159;
+      padding: 40px 20px;
+      margin-bottom: 50px;
+      box-shadow: 0 4px 20px rgba(212, 17, 89, 0.2);
+    }
+
+    header .container {
       text-align: center;
-      margin-bottom: 40px;
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 10px;
-      border: 1px solid rgba(198, 124, 78, 0.3);
     }
+
     h1 {
-      font-size: 2.5em;
-      color: #c67c4e;
+      font-size: 3em;
+      color: #d41159;
       margin-bottom: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
-    .subtitle { color: #a0a0a0; font-size: 1.1em; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin: 30px 0;
+
+    h1 i { margin-right: 12px; }
+
+    .subtitle { 
+      color: #a0a0a0; 
+      font-size: 0.95em; 
+      font-weight: 400;
+      letter-spacing: 1px;
     }
-    .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(198, 124, 78, 0.3);
-      border-radius: 10px;
-      padding: 20px;
+
+    /* MAIN SECTION */
+    .main-section {
+      background: #1a1a1a;
+      padding: 40px;
+      border: 2px solid #7c3aed;
+      border-radius: 8px;
+      box-shadow: 0 4px 30px rgba(124, 58, 237, 0.15);
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      color: #ffffff;
+      margin-bottom: 30px;
+      font-size: 1.8em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #d41159;
+      padding-bottom: 15px;
+    }
+
+    h2 i { color: #7c3aed; }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #7c3aed;
+      border-radius: 4px;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 1em;
+      font-family: 'Courier New', monospace;
       transition: all 0.3s;
     }
-    .card:hover {
-      background: rgba(198, 124, 78, 0.1);
-      border-color: #c67c4e;
-      transform: translateY(-5px);
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #d41159;
+      box-shadow: 0 0 15px rgba(212, 17, 89, 0.4);
     }
-    .card h2 {
-      color: #c67c4e;
-      margin-bottom: 15px;
-      font-size: 1.5em;
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
     }
-    .card p { color: #d0d0d0; line-height: 1.6; margin-bottom: 10px; }
+
+    /* GRID FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    @media (max-width: 1024px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* BUTTONS */
     button {
-      background: #c67c4e;
+      background: #d41159;
       color: white;
       border: none;
-      padding: 12px 25px;
-      border-radius: 5px;
+      padding: 14px 28px;
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 1em;
-      transition: background 0.3s;
-      width: 100%;
+      font-size: 0.95em;
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(212, 17, 89, 0.3);
+    }
+
+    button:hover {
+      background: #a80d47;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(212, 17, 89, 0.5);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button.secondary {
+      background: #7c3aed;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    }
+
+    button.secondary:hover {
+      background: #6d28d9;
+      box-shadow: 0 6px 25px rgba(124, 58, 237, 0.5);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button.full { width: 100%; }
+
+    /* RECIPES LIST */
+    .recipes-section {
+      margin-top: 50px;
+    }
+
+    .recipe-card {
+      background: #1a1a1a;
+      border: 2px solid #7c3aed;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .recipe-card:hover {
+      border-color: #d41159;
+      box-shadow: 0 4px 30px rgba(212, 17, 89, 0.2);
+    }
+
+    .recipe-card h3 {
+      color: #d41159;
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .recipe-params {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .param {
+      background: #0a0a0a;
+      border: 1px solid #7c3aed;
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .param-label {
+      color: #7c3aed;
+      font-size: 0.8em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .param-value {
+      color: #ffffff;
+      font-size: 1.3em;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+    }
+
+    .recipe-notes {
+      color: #a0a0a0;
+      line-height: 1.6;
+      font-style: italic;
+      border-left: 3px solid #d41159;
+      padding-left: 15px;
       margin-top: 15px;
     }
-    button:hover { background: #a85a2d; }
-    .search-box {
-      margin: 20px 0;
-      display: flex;
-      gap: 10px;
-    }
-    input[type="text"], select {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid #c67c4e;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.05);
-      color: #f5f5f5;
-      font-size: 1em;
-    }
-    .timer {
-      font-size: 2em;
-      color: #c67c4e;
+
+    /* EMPTY STATE */
+    .empty-state {
       text-align: center;
-      padding: 20px;
-      background: rgba(198, 124, 78, 0.1);
-      border-radius: 5px;
-      margin: 20px 0;
-      font-weight: bold;
+      padding: 60px 20px;
+      color: #7c3aed;
     }
-    .step { padding: 15px; background: rgba(255, 255, 255, 0.03); margin: 10px 0; border-left: 3px solid #c67c4e; }
-    .qr-code { text-align: center; margin: 20px 0; }
-    .qr-code img { max-width: 200px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>☕ BrewGuide</h1>
-      <p class="subtitle">Specialty Coffee Brewing Guide with Step-by-Step Timer</p>
-    </header>
 
-    <div class="search-box">
-      <input type="text" id="searchVariety" placeholder="Search coffee varieties...">
-      <select id="filterRegion">
-        <option value="">All Regions</option>
-        <option value="Ethiopia">Ethiopia</option>
-        <option value="Kenya">Kenya</option>
-        <option value="Brazil">Brazil</option>
-        <option value="Indonesia">Indonesia</option>
-      </select>
-      <button onclick="searchVarieties()">Search</button>
-    </div>
+    .empty-state i {
+      font-size: 3em;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
 
-    <div class="grid" id="varieties"></div>
+    .empty-state p {
+      color: #a0a0a0;
+      font-size: 1.1em;
+    }
 
-    <div style="margin-top: 40px; padding: 20px; background: rgba(198, 124, 78, 0.1); border-radius: 10px;">
-      <h2 style="color: #c67c4e; margin-bottom: 20px;">Create Your Recipe</h2>
-      <div class="grid">
-        <div>
-          <label style="color: #a0a0a0;">Coffee Variety</label>
-          <select id="varietySelect" style="width: 100%; margin-top: 10px;">
-            <option>Select a variety...</option>
-          </select>
-        </div>
-        <div>
-          <label style="color: #a0a0a0;">Brewing Method</label>
-          <select id="methodSelect" style="width: 100%; margin-top: 10px;">
-            <option>Select a method...</option>
-          </select>
-        </div>
-      </div>
-      <input type="text" id="recipeName" placeholder="Recipe name" style="width: 100%; margin-top: 15px;">
-      <textarea id="recipeNotes" placeholder="Recipe notes" style="width: 100%; margin-top: 15px; padding: 12px; border: 1px solid #c67c4e; border-radius: 5px; background: rgba(255, 255, 255, 0.05); color: #f5f5f5; min-height: 80px;"></textarea>
-      <button onclick="createRecipe()">Create Recipe</button>
-    </div>
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      border-top: 1px solid #333;
+      margin-top: 80px;
+    }
 
-    <div id="timer" class="timer" style="display: none;"></div>
-    <div id="recipeSteps"></div>
-  </div>
+    footer p {
+      text-transform: uppercase;
+      font-size: 0.85em;
+      letter-spacing: 1px;
+    }
 
-  <script>
-    async function loadVarieties() {
-      try {
-        const res = await fetch('/api/varieties');
-        const varieties = await res.json();
-        displayVarieties(varieties);
-        populateSelects(varieties);
-      } catch (err) {
-        console.error('Error loading varieties:', err);
+    /* INPUT NUMBERS */
+    input[type="number"] {
+      width: 100%;
+    }
+
+    /* LABEL INFO */
+    .label-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit {
+      color: #7c3aed;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    function displayVarieties(varieties) {
-      const container = document.getElementById('varieties');
-      container.innerHTML = varieties.map(v => `
-        <div class="card">
-          <h2>${v.name}</h2>
-          <p><strong>Region:</strong> ${v.region}</p>
-          <p><strong>Altitude:</strong> ${v.altitude}</p>
-          <p><strong>Flavor Notes:</strong> ${v.flavor_notes}</p>
-          <p><strong>Acidity:</strong> ${v.acidity} | <strong>Body:</strong> ${v.body}</p>
-          <p><strong>Processing:</strong> ${v.processing}</p>
+    .recipe-card { animation: fadeInUp 0.5s ease-out; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #d41159;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a80d47;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><i class="fas fa-coffee"></i> BrewGuide</h1>
+      <p class="subtitle">Compañero de Preparación Underground</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- CREATE RECIPE -->
+    <div class="main-section">
+      <h2><i class="fas fa-flask-vial"></i> Crear Receta de Preparación</h2>
+      
+      <div class="form-group">
+        <label>Nombre de la Receta</label>
+        <input type="text" id="recipeName" placeholder="ej: Tueste Oscuro Matutino">
+      </div>
+
+      <div class="form-group">
+        <label>Método de Preparación</label>
+        <select id="methodSelect">
+          <option value="">Selecciona un método...</option>
+          <option value="v60">V60 Dripper</option>
+          <option value="aeropress">Aeropress</option>
+          <option value="chemex">Chemex</option>
+          <option value="french-press">French Press</option>
+          <option value="moka-pot">Moka Pot</option>
+          <option value="turkish">Turco</option>
+          <option value="pour-over">Vertido Manual</option>
+          <option value="siphon">Sifón</option>
+        </select>
+      </div>
+
+      <h3 style="color: #7c3aed; margin-top: 30px; margin-bottom: 20px; font-size: 1.2em; text-transform: uppercase; border-bottom: 1px solid #7c3aed; padding-bottom: 10px;">Parámetros de Preparación</h3>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <div class="label-info">
+            <label>Cantidad de Café</label>
+            <span class="unit">g</span>
+          </div>
+          <input type="number" id="coffeGrams" placeholder="20" min="1" value="20">
+        </div>
+
+        <div class="form-group">
+          <div class="label-info">
+            <label>Cantidad de Agua</label>
+            <span class="unit">ml</span>
+          </div>
+          <input type="number" id="waterMl" placeholder="300" min="1" value="300">
+        </div>
+
+        <div class="form-group">
+          <div class="label-info">
+            <label>Ratio</label>
+            <span class="unit">1:x</span>
+          </div>
+          <input type="number" id="ratio" placeholder="15" step="0.1" min="0.1" value="15">
+        </div>
+
+        <div class="form-group">
+          <div class="label-info">
+            <label>Temperatura del Agua</label>
+            <span class="unit">°C</span>
+          </div>
+          <input type="number" id="waterTemp" placeholder="95" min="50" max="100" value="95">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tamaño de Molienda</label>
+        <select id="grindSize">
+          <option value="">Selecciona tamaño...</option>
+          <option value="extra-gruesa">Muy Gruesa</option>
+          <option value="gruesa">Gruesa</option>
+          <option value="media-gruesa">Media Gruesa</option>
+          <option value="media">Media</option>
+          <option value="media-fina">Media Fina</option>
+          <option value="fina">Fina</option>
+          <option value="extra-fina">Muy Fina</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Notas e Instrucciones</label>
+        <textarea id="recipeNotes" placeholder="Agrega notas de preparación, técnicas especiales o instrucciones..."></textarea>
+      </div>
+
+      <button class="full" onclick="createRecipe()"><i class="fas fa-save"></i> Guardar Receta</button>
+    </div>
+
+    <!-- RECIPES LIST -->
+    <div class="recipes-section">
+      <h2 style="margin-bottom: 30px;"><i class="fas fa-list"></i> Recetas Guardadas</h2>
+      <div id="recipesList">
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>Sin recetas aún. ¡Crea la primera arriba!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>☕ BrewGuide © 2024 | Cultura de Café Underground</p>
+  </footer>
+
+  <script>
+    // Cargar recetas desde localStorage
+    function loadRecipes() {
+      const recipes = JSON.parse(localStorage.getItem('brewguide_recipes')) || [];
+      displayRecipes(recipes);
+    }
+
+    function displayRecipes(recipes) {
+      const container = document.getElementById('recipesList');
+      if (recipes.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Sin recetas aún. ¡Crea la primera arriba!</p></div>';
+        return;
+      }
+
+      container.innerHTML = recipes.map((recipe, index) => `
+        <div class="recipe-card">
+          <h3>${recipe.name}</h3>
+          
+          <div class="recipe-params">
+            <div class="param">
+              <div class="param-label">Método</div>
+              <div class="param-value">${recipe.method}</div>
+            </div>
+            <div class="param">
+              <div class="param-label">Café</div>
+              <div class="param-value">${recipe.coffeGrams}g</div>
+            </div>
+            <div class="param">
+              <div class="param-label">Agua</div>
+              <div class="param-value">${recipe.waterMl}ml</div>
+            </div>
+            <div class="param">
+              <div class="param-label">Ratio</div>
+              <div class="param-value">1:${recipe.ratio}</div>
+            </div>
+            <div class="param">
+              <div class="param-label">Temperatura</div>
+              <div class="param-value">${recipe.waterTemp}°C</div>
+            </div>
+            <div class="param">
+              <div class="param-label">Molienda</div>
+              <div class="param-value">${recipe.grindSize}</div>
+            </div>
+          </div>
+
+          ${recipe.notes ? `<div class="recipe-notes">"${recipe.notes}"</div>` : ''}
+
+          <div class="button-group">
+            <button class="secondary" onclick="editRecipe(${index})"><i class="fas fa-edit"></i> Editar</button>
+            <button style="background: #8b0000;" onclick="deleteRecipe(${index})"><i class="fas fa-trash"></i> Eliminar</button>
+          </div>
         </div>
       `).join('');
     }
 
-    function populateSelects(varieties) {
-      const select = document.getElementById('varietySelect');
-      select.innerHTML = '<option>Select a variety...</option>' + varieties.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
-    }
-
-    async function loadMethods() {
-      try {
-        const res = await fetch('/api/methods');
-        const methods = await res.json();
-        const select = document.getElementById('methodSelect');
-        select.innerHTML = '<option>Select a method...</option>' + methods.map(m => `<option value="${m.id}" data-time="${m.brew_time}">${m.name}</option>`).join('');
-      } catch (err) {
-        console.error('Error loading methods:', err);
-      }
-    }
-
-    function searchVarieties() {
-      const search = document.getElementById('searchVariety').value.toLowerCase();
-      const cards = document.querySelectorAll('.card');
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(search) ? 'block' : 'none';
-      });
-    }
-
-    async function createRecipe() {
+    function createRecipe() {
       const name = document.getElementById('recipeName').value;
-      const varietyId = document.getElementById('varietySelect').value;
-      const methodId = document.getElementById('methodSelect').value;
+      const method = document.getElementById('methodSelect').value;
+      const coffeGrams = document.getElementById('coffeGrams').value;
+      const waterMl = document.getElementById('waterMl').value;
+      const ratio = document.getElementById('ratio').value;
+      const waterTemp = document.getElementById('waterTemp').value;
+      const grindSize = document.getElementById('grindSize').value;
       const notes = document.getElementById('recipeNotes').value;
 
-      if (!name || varietyId === 'Select a variety...' || methodId === 'Select a method...') {
-        alert('Please fill all fields');
+      if (!name || !method || !coffeGrams || !waterMl || !ratio || !waterTemp || !grindSize) {
+        alert('❌ Por favor completa todos los campos requeridos');
         return;
       }
 
-      try {
-        const res = await fetch('/api/recipes', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, coffee_variety_id: varietyId, brewing_method_id: methodId, notes, steps: [] })
-        });
-        const recipe = await res.json();
-        alert(`Recipe created! Share code: ${recipe.share_code}`);
-        document.getElementById('recipeName').value = '';
-        document.getElementById('recipeNotes').value = '';
-      } catch (err) {
-        console.error('Error creating recipe:', err);
-      }
+      const recipes = JSON.parse(localStorage.getItem('brewguide_recipes')) || [];
+      recipes.push({
+        name,
+        method,
+        coffeGrams,
+        waterMl,
+        ratio,
+        waterTemp,
+        grindSize,
+        notes,
+        created: new Date().toLocaleString('es-ES')
+      });
+
+      localStorage.setItem('brewguide_recipes', JSON.stringify(recipes));
+      alert(`✅ ¡Receta "${name}" guardada!`);
+      
+      // Limpiar formulario
+      document.getElementById('recipeName').value = '';
+      document.getElementById('methodSelect').value = '';
+      document.getElementById('coffeGrams').value = '20';
+      document.getElementById('waterMl').value = '300';
+      document.getElementById('ratio').value = '15';
+      document.getElementById('waterTemp').value = '95';
+      document.getElementById('grindSize').value = '';
+      document.getElementById('recipeNotes').value = '';
+
+      loadRecipes();
     }
 
-    // Load data on page load
-    loadVarieties();
-    loadMethods();
+    function editRecipe(index) {
+      const recipes = JSON.parse(localStorage.getItem('brewguide_recipes')) || [];
+      const recipe = recipes[index];
+
+      document.getElementById('recipeName').value = recipe.name;
+      document.getElementById('methodSelect').value = recipe.method;
+      document.getElementById('coffeGrams').value = recipe.coffeGrams;
+      document.getElementById('waterMl').value = recipe.waterMl;
+      document.getElementById('ratio').value = recipe.ratio;
+      document.getElementById('waterTemp').value = recipe.waterTemp;
+      document.getElementById('grindSize').value = recipe.grindSize;
+      document.getElementById('recipeNotes').value = recipe.notes;
+
+      deleteRecipe(index);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteRecipe(index) {
+      const recipes = JSON.parse(localStorage.getItem('brewguide_recipes')) || [];
+      recipes.splice(index, 1);
+      localStorage.setItem('brewguide_recipes', JSON.stringify(recipes));
+      loadRecipes();
+    }
+
+    // Cargar recetas al abrir la página
+    loadRecipes();
   </script>
 </body>
 </html>
