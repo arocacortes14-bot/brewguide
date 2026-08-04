@@ -44,8 +44,8 @@
     }
 
     .gif-container {
-      width: 100px;
-      height: 100px;
+      width: 110px;
+      height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -55,9 +55,9 @@
     }
 
     .gif-container svg {
-      width: 90px;
-      height: 90px;
-      filter: drop-shadow(0 0 15px rgba(212, 17, 89, 0.6));
+      width: 100px;
+      height: 100px;
+      filter: drop-shadow(0 0 20px rgba(212, 17, 89, 0.7));
     }
 
     h1 {
@@ -382,37 +382,87 @@
     <div class="container">
       <div class="header-top">
         <div class="gif-container">
-          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'>
             <defs>
               <style>
-                @keyframes crackBean { 
-                  0%, 100% { transform: scaleY(1); }
-                  50% { transform: scaleY(1.1); }
+                @keyframes crackOpen {
+                  0%, 100% { d: path('M 60 25 Q 58 50 60 70 Q 62 50 60 25'); }
+                  50% { d: path('M 58 25 Q 55 50 58 70 Q 65 50 62 25'); }
                 }
-                @keyframes crackAppear {
-                  0% { opacity: 0; stroke-width: 0.5; }
-                  35% { opacity: 1; stroke-width: 2.5; }
-                  100% { opacity: 0; stroke-width: 0.5; }
+                @keyframes crackGlow {
+                  0%, 100% { opacity: 0; stroke-width: 1; }
+                  40%, 60% { opacity: 1; stroke-width: 3; }
+                  100% { opacity: 0; stroke-width: 1; }
                 }
-                .bean-body { animation: crackBean 1.8s ease-in-out infinite; transform-origin: center; }
-                .crack-line { animation: crackAppear 1.8s ease-in-out infinite; }
-                .crack-line2 { animation: crackAppear 1.8s ease-in-out infinite; animation-delay: 0.4s; }
+                @keyframes beanPulse {
+                  0%, 100% { filter: drop-shadow(0 0 15px rgba(212, 17, 89, 0.4)); }
+                  50% { filter: drop-shadow(0 0 25px rgba(212, 17, 89, 0.8)); }
+                }
+                .bean-group { animation: beanPulse 2s ease-in-out infinite; }
+                .crack-line { animation: crackGlow 2s ease-in-out infinite; }
+                .crack-split { animation: crackGlow 2s ease-in-out infinite; animation-delay: 0.5s; }
               </style>
+              <radialGradient id='beanShine' cx='35%' cy='35%'>
+                <stop offset='0%' style='stop-color:#ffffff;stop-opacity:0.8' />
+                <stop offset='50%' style='stop-color:#f5deb3;stop-opacity:0.4' />
+                <stop offset='100%' style='stop-color:#6B4423;stop-opacity:0' />
+              </radialGradient>
+              <linearGradient id='beanGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+                <stop offset='0%' style='stop-color:#8B6F47;stop-opacity:1' />
+                <stop offset='50%' style='stop-color:#5C4033;stop-opacity:1' />
+                <stop offset='100%' style='stop-color:#3E2723;stop-opacity:1' />
+              </linearGradient>
             </defs>
+
+            <!-- Grupo principal del grano -->
+            <g class='bean-group'>
+              <!-- Sombra principal (fondo oscuro) -->
+              <ellipse cx='60' cy='75' rx='32' ry='45' fill='#2C1810' opacity='0.6'/>
+              
+              <!-- Forma principal del grano (gradiente) -->
+              <path d='M 60 25 
+                       C 88 25, 95 45, 95 75 
+                       C 95 105, 88 125, 60 125 
+                       C 32 125, 25 105, 25 75 
+                       C 25 45, 32 25, 60 25 Z' 
+                    fill='url(#beanGrad)' stroke='#4A3728' stroke-width='1'/>
+              
+              <!-- Highlight/brillo blanco superior -->
+              <ellipse cx='45' cy='45' rx='18' ry='22' fill='url(#beanShine)'/>
+              
+              <!-- Detalle de luz adicional -->
+              <ellipse cx='48' cy='50' rx='10' ry='14' fill='#ffffff' opacity='0.4'/>
+              
+              <!-- Sombra en los bordes (derecha oscura) -->
+              <ellipse cx='75' cy='75' rx='15' ry='45' fill='#1a0f0a' opacity='0.4'/>
+              
+              <!-- Textura punteada (porosidad) -->
+              <circle cx='55' cy='90' r='2' fill='#4A3728' opacity='0.5'/>
+              <circle cx='70' cy='85' r='1.5' fill='#4A3728' opacity='0.4'/>
+              <circle cx='50' cy='110' r='1.5' fill='#4A3728' opacity='0.5'/>
+              <circle cx='68' cy='105' r='2' fill='#4A3728' opacity='0.4'/>
+              <circle cx='40' cy='75' r='1.5' fill='#4A3728' opacity='0.3'/>
+            </g>
+
+            <!-- Grieta central (la más prominente) -->
+            <path d='M 60 25 Q 58 50 60 70 Q 62 50 60 25' 
+                  stroke='#ffffff' stroke-width='2' fill='none' 
+                  stroke-linecap='round' class='crack-line' opacity='0.9'/>
             
-            <!-- Forma ovalada del grano (café oscuro) -->
-            <ellipse cx='50' cy='50' rx='28' ry='38' fill='#6B4423' class='bean-body'/>
-            <!-- Highlight/luz blanca -->
-            <ellipse cx='42' cy='38' rx='12' ry='16' fill='#ffffff' opacity='0.7' class='bean-body'/>
-            <!-- Sombra oscura en los bordes -->
-            <ellipse cx='50' cy='50' rx='28' ry='38' fill='#3E2723' opacity='0.3' class='bean-body'/>
+            <!-- Grietas secundarias (izquierda) -->
+            <path d='M 45 45 Q 50 65 58 80' 
+                  stroke='#ffffff' stroke-width='1.5' fill='none' 
+                  stroke-linecap='round' class='crack-split' opacity='0.7'/>
             
-            <!-- Grieta central (la típica línea de los granos de café) -->
-            <path d='M 50 15 Q 48 30 50 50 Q 52 70 50 85' stroke='#ffffff' stroke-width='2.5' fill='none' stroke-linecap='round' class='crack-line' opacity='0.9'/>
-            
-            <!-- Grietas secundarias -->
-            <path d='M 38 35 Q 45 45 50 50' stroke='#ffffff' stroke-width='2' fill='none' stroke-linecap='round' class='crack-line2' opacity='0.7'/>
-            <path d='M 62 35 Q 55 45 50 50' stroke='#ffffff' stroke-width='2' fill='none' stroke-linecap='round' class='crack-line2' opacity='0.7'/>
+            <!-- Grietas secundarias (derecha) -->
+            <path d='M 75 45 Q 70 65 62 80' 
+                  stroke='#ffffff' stroke-width='1.5' fill='none' 
+                  stroke-linecap='round' class='crack-split' opacity='0.7'/>
+
+            <!-- Grieta inferior sutil -->
+            <path d='M 58 85 Q 60 105 62 120' 
+                  stroke='#f5deb3' stroke-width='1' fill='none' 
+                  stroke-linecap='round' class='crack-split' opacity='0.5'/>
           </svg>
         </div>
         <div>
