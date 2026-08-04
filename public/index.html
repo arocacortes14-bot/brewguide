@@ -385,30 +385,34 @@
           <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
             <defs>
               <style>
-                @keyframes crack { 
-                  0% { transform: scale(1); }
-                  50% { transform: scale(1.08); }
-                  100% { transform: scale(1); }
+                @keyframes crackBean { 
+                  0%, 100% { transform: scaleY(1); }
+                  50% { transform: scaleY(1.1); }
                 }
-                @keyframes crackLine {
-                  0% { opacity: 0; stroke-width: 1; }
-                  40% { opacity: 1; stroke-width: 2; }
-                  100% { opacity: 0; stroke-width: 1; }
+                @keyframes crackAppear {
+                  0% { opacity: 0; stroke-width: 0.5; }
+                  35% { opacity: 1; stroke-width: 2.5; }
+                  100% { opacity: 0; stroke-width: 0.5; }
                 }
-                .bean { animation: crack 1.5s ease-in-out infinite; transform-origin: center; }
-                .crack1 { animation: crackLine 1.5s ease-in-out infinite; }
-                .crack2 { animation: crackLine 1.5s ease-in-out infinite; animation-delay: 0.3s; }
+                .bean-body { animation: crackBean 1.8s ease-in-out infinite; transform-origin: center; }
+                .crack-line { animation: crackAppear 1.8s ease-in-out infinite; }
+                .crack-line2 { animation: crackAppear 1.8s ease-in-out infinite; animation-delay: 0.4s; }
               </style>
             </defs>
-            <!-- Fondo del grano -->
-            <ellipse cx='50' cy='50' rx='45' ry='48' fill='#8B6F47' class='bean'/>
-            <ellipse cx='50' cy='50' rx='42' ry='45' fill='#A0826D' class='bean'/>
-            <!-- Highlight blanco -->
-            <ellipse cx='40' cy='35' rx='15' ry='18' fill='#ffffff' opacity='0.6' class='bean'/>
-            <!-- Grietas blancas -->
-            <path d='M 35 50 Q 50 35 65 50' stroke='#ffffff' stroke-width='2' fill='none' opacity='0.8' class='crack1' stroke-linecap='round'/>
-            <path d='M 30 45 Q 50 55 70 48' stroke='#ffffff' stroke-width='2' fill='none' opacity='0.7' class='crack2' stroke-linecap='round'/>
-            <path d='M 45 30 L 50 60' stroke='#ffffff' stroke-width='1.5' fill='none' opacity='0.6' class='crack1' stroke-linecap='round'/>
+            
+            <!-- Forma ovalada del grano (café oscuro) -->
+            <ellipse cx='50' cy='50' rx='28' ry='38' fill='#6B4423' class='bean-body'/>
+            <!-- Highlight/luz blanca -->
+            <ellipse cx='42' cy='38' rx='12' ry='16' fill='#ffffff' opacity='0.7' class='bean-body'/>
+            <!-- Sombra oscura en los bordes -->
+            <ellipse cx='50' cy='50' rx='28' ry='38' fill='#3E2723' opacity='0.3' class='bean-body'/>
+            
+            <!-- Grieta central (la típica línea de los granos de café) -->
+            <path d='M 50 15 Q 48 30 50 50 Q 52 70 50 85' stroke='#ffffff' stroke-width='2.5' fill='none' stroke-linecap='round' class='crack-line' opacity='0.9'/>
+            
+            <!-- Grietas secundarias -->
+            <path d='M 38 35 Q 45 45 50 50' stroke='#ffffff' stroke-width='2' fill='none' stroke-linecap='round' class='crack-line2' opacity='0.7'/>
+            <path d='M 62 35 Q 55 45 50 50' stroke='#ffffff' stroke-width='2' fill='none' stroke-linecap='round' class='crack-line2' opacity='0.7'/>
           </svg>
         </div>
         <div>
